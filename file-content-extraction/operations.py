@@ -215,5 +215,5 @@ operations = {
     'extract_indicators': extract_indicators,
     'get_backend_config': get_backend_config,
     'extract_indicators_from_file': extract_indicators_from_file,
-    'create_xslx_file_from_json_data': create_xslx_file_from_json_data
+    'create_xlsx_file_from_json_data': create_xslx_file_from_json_data
 }
