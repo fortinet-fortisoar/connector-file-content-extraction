@@ -11,18 +11,18 @@ Copyright end
 """
 
 import pytest
-from testframework.conftest import valid_configuration, invalid_configuration, valid_configuration_with_token,\
+from testframework.conftest import valid_configuration, invalid_configuration, valid_configuration_with_token, \
     connector_id, connector_details, info_json, params_json, validate_and_cleanup, initial_setup
-from testframework.helpers.test_helpers import run_health_check_success, run_invalid_config_test, run_success_test,\
+from testframework.helpers.test_helpers import run_health_check_success, run_invalid_config_test, run_success_test, \
     run_output_schema_validation, run_invalid_param_test, set_report_metadata
-    
+
 
 @pytest.mark.check_health
 def test_check_health_success(valid_configuration, connector_details):
     set_report_metadata(connector_details, "Health Check", "Verify with valid Configuration")
     result = run_health_check_success(valid_configuration, connector_details)
     assert result.get('status', '').lower() == 'available'
-    
+
 
 @pytest.mark.extract_text
 def test_extract_text_success(cache, valid_configuration_with_token, connector_details, params_json):
@@ -38,7 +38,7 @@ def test_extract_text_invalid_file_iri(valid_configuration_with_token, connector
     result = run_invalid_param_test(connector_details, operation_name='extract_text', param_name='file_iri',
                                     param_type='text', action_params=params_json['extract_text'])
     assert result.get('status') == "failed"
-    
+
 
 @pytest.mark.extract_indicators
 def test_extract_indicators_success(cache, valid_configuration_with_token, connector_details, params_json):
@@ -54,7 +54,7 @@ def test_extract_indicators_invalid_file_iri(valid_configuration_with_token, con
     result = run_invalid_param_test(connector_details, operation_name='extract_indicators', param_name='file_iri',
                                     param_type='text', action_params=params_json['extract_indicators'])
     assert result.get('status') == "failed"
-    
+
 
 @pytest.mark.extract_indicators_from_file
 def test_extract_indicators_from_file_success(cache, valid_configuration_with_token, connector_details, params_json):
@@ -67,10 +67,11 @@ def test_extract_indicators_from_file_success(cache, valid_configuration_with_to
 @pytest.mark.extract_indicators_from_file
 def test_extract_indicators_from_file_invalid_file_iri(valid_configuration_with_token, connector_details, params_json):
     set_report_metadata(connector_details, "Extract Artifacts From File", "Verify with invalid File IRI/Path")
-    result = run_invalid_param_test(connector_details, operation_name='extract_indicators_from_file', param_name='file_iri',
+    result = run_invalid_param_test(connector_details, operation_name='extract_indicators_from_file',
+                                    param_name='file_iri',
                                     param_type='text', action_params=params_json['extract_indicators_from_file'])
     assert result.get('status') == "failed"
-    
+
 
 @pytest.mark.get_backend_config
 def test_get_backend_config_success(cache, valid_configuration_with_token, connector_details, params_json):
@@ -82,7 +83,8 @@ def test_get_backend_config_success(cache, valid_configuration_with_token, conne
 
 @pytest.mark.create_xslx_file_from_json_data
 def test_create_xslx_file_from_json_data_success(cache, valid_configuration_with_token, connector_details, params_json):
-    set_report_metadata(connector_details, "Create XSLX file as attachment from JSON Data", "Verify with valid Input Parameters")
+    set_report_metadata(connector_details, "Create XSLX file as attachment from JSON Data",
+                        "Verify with valid Input Parameters")
     for result in run_success_test(cache, connector_details, operation_name='create_xslx_file_from_json_data',
                                    action_params=params_json['create_xslx_file_from_json_data']):
         assert result.get('status') == "Success"

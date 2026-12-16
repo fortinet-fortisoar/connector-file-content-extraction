@@ -10,12 +10,12 @@
   "category": "Utilities",
   "icon_small_name": "small_icon.png",
   "icon_large_name": "large_icon.png",
-  "help_online": "",
+  "help_online": "https://docs.fortinet.com/document/fortisoar/1.4.0/file-content-extraction/140/file-content-extraction-v1-4-0",
   "configuration": {
   },
   "operations": [
     {
-      "description": "Extracts text and metadata from file based on the file IRI/path that you have specified.",
+      "description": "Extracts text and metadata from a file based on the file IRI/path that you have specified.",
       "operation": "extract_text",
       "annotation": "extract_text",
       "category": "investigation",
@@ -23,24 +23,24 @@
       "parameters": [
         {
           "title": "File IRI/Path",
-          "description": "Specify the file IRI/path where the file is located. File IRI is an attribute of a file which is in turn an attribute of an attachment or an indicator. NOTE: The file name is taken from the tmp directory.",
+          "description": "Specify the file IRI/path where the file is located. The file IRI is an attribute of a file, which in turn is an attribute of an attachment or an indicator. The file name is taken from the /tmp directory.",
           "name": "file_iri",
           "type": "text",
           "visible": true,
           "editable": true,
           "required": true,
-          "tooltip": "Specify the file IRI/path where the file is located. File IRI is an attribute of a file which is in turn an attribute of an attachment or an indicator. NOTE: The file name is taken from the tmp directory."
+          "tooltip": "Specify the file IRI/path where the file is located. The file IRI is an attribute of a file, which in turn is an attribute of an attachment or an indicator. The file name is taken from the /tmp directory."
         },
         {
           "title": "Set Output Format to XHTML",
-          "description": "Select to format the extracted text in XHTML",
+          "description": "Select to format the extracted text in XHTML.",
           "name": "html_output_format",
           "type": "checkbox",
           "value": false,
           "visible": true,
           "editable": true,
           "required": false,
-          "tooltip": "Select to format the extracted text in XHTML"
+          "tooltip": "Select to format the extracted text in XHTML."
         }
       ],
       "output_schema": {
@@ -50,7 +50,7 @@
       "enabled": true
     },
     {
-      "description": "Extracts artifacts from file based on the file IRI/path that you have specified. This action utilizes regex for IOC extraction.",
+      "description": "Extracts artifacts from a file based on the file IRI/path that you have specified. This action uses regular expressions to extract IOCs.",
       "operation": "extract_indicators",
       "annotation": "extract_indicators",
       "category": "investigation",
@@ -58,13 +58,13 @@
       "parameters": [
         {
           "title": "File IRI/Path",
-          "description": "Specify the file IRI/path where the file is located. File IRI is an attribute of a file which is in turn an attribute of an attachment or an indicator. NOTE: The file name is taken from the /tmp directory.",
+          "description": "Specify the file IRI/path where the file is located. The file IRI is an attribute of a file, which in turn is an attribute of an attachment or an indicator. The file name is taken from the /tmp directory.",
           "name": "file_iri",
           "type": "text",
           "visible": true,
           "editable": true,
           "required": true,
-          "tooltip": "Specify the file IRI/path where the file is located. File IRI is an attribute of a file which is in turn an attribute of an attachment or an indicator. NOTE: The file name is taken from the /tmp directory."
+          "tooltip": "Specify the file IRI/path where the file is located. The file IRI is an attribute of a file, which in turn is an attribute of an attachment or an indicator. The file name is taken from the /tmp directory."
         }
       ],
       "output_schema": {
@@ -89,7 +89,7 @@
       "enabled": true
     },
     {
-      "description": "Extracts artifacts from file based on the file IRI/path that you have specified. This action uses a Python library for indicators extraction from various file formats.",
+      "description": "Extracts artifacts from a file based on the file IRI/path that you have specified. This action uses a Python library to extract indicators from various file formats.",
       "operation": "extract_indicators_from_file",
       "annotation": "extract_indicators_from_file",
       "category": "investigation",
@@ -97,13 +97,13 @@
       "parameters": [
         {
           "title": "File IRI/Path",
-          "description": "Specify the file IRI/path where the file is located. File IRI is an attribute of a file which is in turn an attribute of an attachment.",
+          "description": "Specify the file IRI/path where the file is located. The file IRI is an attribute of a file, which in turn is an attribute of an attachment.",
           "name": "file_iri",
           "type": "text",
           "visible": true,
           "editable": true,
           "required": true,
-          "tooltip": "Specify the file IRI/path where the file is located. File IRI is an attribute of a file which is in turn an attribute of an attachment."
+          "tooltip": "Specify the file IRI/path where the file is located. The file IRI is an attribute of a file, which in turn is an attribute of an attachment."
         }
       ],
       "output_schema": {
@@ -137,10 +137,10 @@
       "enabled": true
     },
     {
-      "description": "Get extraction backend configuration details based on the file IRI/path that you have specified.",
+      "description": "Retrieves the configuration details of the extraction backend, such as parsers, MIME types, and detectors.",
       "operation": "get_backend_config",
       "annotation": "get_backend_config",
-      "category": "investigation",
+      "category": "miscellaneous",
       "title": "Get Backend Config",
       "parameters": [
         {
@@ -164,9 +164,9 @@
     },
     {
       "title": "Create XLSX File as Attachment From JSON Data",
-      "operation": "create_xslx_file_from_json_data",
-      "annotation": "create_xslx_file_from_json_data",
-      "description": "Creates XLSX file as attachment from JSON Data provided.",
+      "operation": "create_xlsx_file_from_json_data",
+      "annotation": "create_xlsx_file_from_json_data",
+      "description": "Creates an XLSX file as an attachment from the JSON data that you have specified.",
       "parameters": [
         {
           "title": "File Name",
@@ -176,8 +176,8 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "Specify a name of the file to create. ",
-          "description": "Specify the file name to create."
+          "tooltip": "Specify the name of the file to create.",
+          "description": "Specify the name of the file to create."
         },
         {
           "title": "JSON Data",
@@ -187,8 +187,8 @@
           "visible": true,
           "editable": true,
           "value": null,
-          "tooltip": "Provide uniform JSON Data to be converted to XLSX file.",
-          "description": "Provide uniform JSON Data to be converted to XLSX file."
+          "tooltip": "Specify the uniform JSON data to convert to an XLSX file.",
+          "description": "Specify the uniform JSON data to convert to an XLSX file."
         },
         {
           "title": "XLSX Fields",
@@ -198,8 +198,8 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "(Optional) Provide comma-separated column names to include in the XLSX file. Leave blank to include all columns.",
-          "description": "(Optional) Provide comma-separated column names to include in the XLSX file. Leave blank to include all columns."
+          "tooltip": "(Optional) Specify comma-separated column names to include in the XLSX file. Leave blank to include all columns.",
+          "description": "(Optional) Specify comma-separated column names to include in the XLSX file. Leave blank to include all columns."
         }
       ],
       "enabled": true,

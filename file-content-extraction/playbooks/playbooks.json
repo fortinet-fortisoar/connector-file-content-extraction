@@ -8,14 +8,12 @@
       "visible": true,
       "image": "/api/3/images/ffea24b7-a875-4f05-b321-b22cfe396856",
       "uuid": "2ecf139d-2979-4658-a954-90f02bc9e93d",
-      "id": 53,
-      "createUser": "/api/3/appliances/57545210-2adc-472b-a24f-2df6ee8dfe63",
-      "createDate": 1653975786.06182,
-      "modifyUser": "/api/3/appliances/57545210-2adc-472b-a24f-2df6ee8dfe63",
-      "modifyDate": 1653975786.06182,
+      "id": 63,
       "deletedAt": null,
       "importedBy": [],
-      "recordTags": [],
+      "recordTags": [
+        "file-content-extraction"
+      ],
       "workflows": [
         {
           "@type": "Workflow",
@@ -23,14 +21,14 @@
           "name": "Get Backend Config Details",
           "aliasName": null,
           "tag": null,
-          "description": "Get the backend configuration attributes",
+          "description": "Retrieves the configuration details of the extraction backend, such as parsers, MIME types, and detectors.",
           "isActive": false,
           "debug": false,
           "singleRecordExecution": false,
           "remoteExecutableFlag": false,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1653937068,
+          "lastModifyDate": 1797404478,
           "collection": "/api/3/workflow_collections/2ecf139d-2979-4658-a954-90f02bc9e93d",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/4ec5928d-4f86-4e43-8642-ebadde48a281",
@@ -40,13 +38,38 @@
               "name": "Compute Results",
               "description": null,
               "arguments": {
-                "backend_config": "{{vars.steps.Get_backend_Config_Details.data}}"
+                "backend_config": "{{vars.steps.Get_Backend_Config.data}}"
               },
               "status": null,
               "top": "300",
               "left": "125",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
               "uuid": "2980885a-595e-4847-aa36-020879a7b9f2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Backend Config",
+              "description": null,
+              "arguments": {
+                "name": "File Content Extraction",
+                "config": "1600b39c-a71b-4f63-a86e-908b10f14860",
+                "params": {
+                  "verbose_config": true
+                },
+                "version": "1.4.0",
+                "connector": "file-content-extraction",
+                "operation": "get_backend_config",
+                "operationTitle": "Get Backend Config",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "94da05b0-e89e-4436-b7ec-6a9dffcfc7ab"
             },
             {
               "@type": "WorkflowStep",
@@ -71,42 +94,11 @@
               "top": "30",
               "left": "125",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "4ec5928d-4f86-4e43-8642-ebadde48a281"
-            },
-            {
-              "@type": "WorkflowStep",
-              "name": "Get backend Config Details",
-              "description": null,
-              "arguments": {
-                "name": "File Content Extraction",
-                "config": "1600b39c-a71b-4f63-a86e-908b10f14860",
-                "params": {
-                  "verbose_config": true
-                },
-                "version": "1.4.0",
-                "connector": "file-content-extraction",
-                "operation": "get_backend_config",
-                "operationTitle": "Get Backend Config",
-                "pickFromTenant": false,
-                "step_variables": []
-              },
-              "status": null,
-              "top": "165",
-              "left": "125",
-              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
-              "uuid": "94da05b0-e89e-4436-b7ec-6a9dffcfc7ab"
             }
           ],
           "routes": [
-            {
-              "@type": "WorkflowRoute",
-              "name": "Start -> Get Details",
-              "targetStep": "/api/3/workflow_steps/94da05b0-e89e-4436-b7ec-6a9dffcfc7ab",
-              "sourceStep": "/api/3/workflow_steps/4ec5928d-4f86-4e43-8642-ebadde48a281",
-              "label": null,
-              "isExecuted": false,
-              "uuid": "b913b4eb-6ecc-4177-8009-347c1422ca01"
-            },
             {
               "@type": "WorkflowRoute",
               "name": "Get Details -> Compute Results",
@@ -114,16 +106,26 @@
               "sourceStep": "/api/3/workflow_steps/94da05b0-e89e-4436-b7ec-6a9dffcfc7ab",
               "label": null,
               "isExecuted": false,
+              "group": null,
               "uuid": "e4a19a8f-9978-46c3-8e32-910b92a4b981"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Details",
+              "targetStep": "/api/3/workflow_steps/94da05b0-e89e-4436-b7ec-6a9dffcfc7ab",
+              "sourceStep": "/api/3/workflow_steps/4ec5928d-4f86-4e43-8642-ebadde48a281",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b913b4eb-6ecc-4177-8009-347c1422ca01"
             }
           ],
+          "groups": [],
           "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
           "uuid": "3c5a9190-3eaf-4000-babb-1d41a8a2236f",
-          "id": 513,
-          "createUser": "/api/3/appliances/57545210-2adc-472b-a24f-2df6ee8dfe63",
-          "createDate": 1653975786.062747,
-          "modifyUser": "/api/3/appliances/57545210-2adc-472b-a24f-2df6ee8dfe63",
-          "modifyDate": 1653975786.062747,
+          "id": 693,
           "owners": [],
           "isPrivate": false,
           "deletedAt": null,
@@ -145,14 +147,28 @@
           "remoteExecutableFlag": false,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1653975950,
+          "lastModifyDate": 1797404261,
           "collection": "/api/3/workflow_collections/2ecf139d-2979-4658-a954-90f02bc9e93d",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/ea6affff-6836-4c4a-a77e-3e816de9317d",
           "steps": [
             {
               "@type": "WorkflowStep",
-              "name": "Extract text",
+              "name": "Compute results",
+              "description": null,
+              "arguments": {
+                "extraction_result": "{{vars.steps.Extract_Text.data}}"
+              },
+              "status": null,
+              "top": "300",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "f11bd301-3bd2-4906-af12-1950d8c567ba"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Extract Text",
               "description": null,
               "arguments": {
                 "name": "File Content Extraction",
@@ -172,6 +188,7 @@
               "top": "165",
               "left": "125",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
               "uuid": "1eec2a56-a5f9-46a6-a7c8-01e3bff2001a"
             },
             {
@@ -184,12 +201,15 @@
                   "indicators",
                   "attachments"
                 ],
+                "__triggerLimit": true,
                 "inputVariables": [],
                 "step_variables": {
                   "input": {
+                    "params": [],
                     "records": "{{vars.input.records}}"
                   }
                 },
+                "triggerOnSource": true,
                 "displayConditions": {
                   "indicators": {
                     "sort": [],
@@ -218,26 +238,19 @@
                 },
                 "executeButtonText": "Execute",
                 "noRecordExecution": false,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
                 "singleRecordExecution": true
               },
               "status": null,
               "top": "30",
               "left": "125",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "ea6affff-6836-4c4a-a77e-3e816de9317d"
-            },
-            {
-              "@type": "WorkflowStep",
-              "name": "Compute results",
-              "description": null,
-              "arguments": {
-                "extraction_result": "{{vars.steps.Extract_text.data}}"
-              },
-              "status": null,
-              "top": "300",
-              "left": "125",
-              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
-              "uuid": "f11bd301-3bd2-4906-af12-1950d8c567ba"
             }
           ],
           "routes": [
@@ -248,6 +261,7 @@
               "sourceStep": "/api/3/workflow_steps/1eec2a56-a5f9-46a6-a7c8-01e3bff2001a",
               "label": null,
               "isExecuted": false,
+              "group": null,
               "uuid": "4b6e77a2-342c-4d80-93c0-714b66336478"
             },
             {
@@ -257,16 +271,16 @@
               "sourceStep": "/api/3/workflow_steps/ea6affff-6836-4c4a-a77e-3e816de9317d",
               "label": null,
               "isExecuted": false,
+              "group": null,
               "uuid": "ab356a3c-9894-40be-9fd8-34bc74d84e38"
             }
           ],
+          "groups": [],
           "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
           "uuid": "4ad33531-45ee-498a-9158-574660803611",
-          "id": 514,
-          "createUser": "/api/3/appliances/57545210-2adc-472b-a24f-2df6ee8dfe63",
-          "createDate": 1653975786.063097,
-          "modifyUser": "/api/3/people/3451141c-bac6-467c-8d72-85e0fab569ce",
-          "modifyDate": 1653975951.047693,
+          "id": 694,
           "owners": [],
           "isPrivate": false,
           "deletedAt": null,
@@ -277,104 +291,51 @@
         },
         {
           "@type": "Workflow",
-          "uuid": "7ed8593f-0ed3-4b3d-99c4-bba4ac2c9af7",
-          "collection": "/api/3/workflow_collections/2ecf139d-2979-4658-a954-90f02bc9e93d",
           "triggerLimit": null,
-          "description": "Extracts artifacts from file based on the file IRI/path that you have specified. This action uses ioc-finder library for indicators extraction.",
-          "name": "Extract Artifacts Extended",
+          "name": "Create XLSX File as Attachment From JSON Data",
+          "aliasName": null,
           "tag": "#File Content Extraction",
-          "recordTags": [
-            "file-content-extraction"
-          ],
+          "description": "Creates an XLSX file as an attachment from the JSON data that you have specified.",
           "isActive": false,
           "debug": false,
           "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
           "parameters": [],
           "synchronous": false,
-          "triggerStep": "/api/3/workflow_steps/6d91e86f-9eb7-41db-904f-aa08879fa289",
-          "steps": [
-            {
-              "uuid": "6d91e86f-9eb7-41db-904f-aa08879fa289",
-              "@type": "WorkflowStep",
-              "name": "Start",
-              "description": null,
-              "status": null,
-              "arguments": {
-                "route": "136c793a-1ffc-4633-b4ce-fcd4da214c15",
-                "title": "File Content Extraction: Extract Artifacts Extended",
-                "resources": [
-                  "alerts"
-                ],
-                "inputVariables": [],
-                "step_variables": {
-                  "input": {
-                    "records": "{{vars.input.records[0]}}"
-                  }
-                },
-                "singleRecordExecution": false,
-                "noRecordExecution": true,
-                "executeButtonText": "Execute"
-              },
-              "left": "20",
-              "top": "20",
-              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a"
-            },
-            {
-              "uuid": "b3c4147e-bab8-4be2-b302-49f1edf6fc22",
-              "@type": "WorkflowStep",
-              "name": "Extract Artifacts Extended",
-              "description": null,
-              "status": null,
-              "arguments": {
-                "name": "File Content Extraction",
-                "config": "''",
-                "params": [],
-                "version": "1.4.0",
-                "connector": "file-content-extraction",
-                "operation": "extract_indicators_from_file",
-                "operationTitle": "Extract Artifacts Extended"
-              },
-              "left": "188",
-              "top": "120",
-              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
-            }
-          ],
-          "routes": [
-            {
-              "@type": "WorkflowRoute",
-              "uuid": "8cee1205-8118-494b-9745-a67c0ff459f1",
-              "label": null,
-              "isExecuted": false,
-              "name": "Start-> Extract Artifacts Extended",
-              "sourceStep": "/api/3/workflow_steps/6d91e86f-9eb7-41db-904f-aa08879fa289",
-              "targetStep": "/api/3/workflow_steps/b3c4147e-bab8-4be2-b302-49f1edf6fc22"
-            }
-          ]
-        },
-        {
-          "@type": "Workflow",
-          "uuid": "7105dd5f-3e27-4e19-b86c-67758f2862fe",
+          "lastModifyDate": 1797404344,
           "collection": "/api/3/workflow_collections/2ecf139d-2979-4658-a954-90f02bc9e93d",
-          "triggerLimit": null,
-          "description": "Creates XLSX file as attachment from JSON Data.",
-          "name": "Create XLSX file as attachment from JSON Data",
-          "tag": "#File Content Extraction",
-          "recordTags": [
-            "file-content-extraction"
-          ],
-          "isActive": false,
-          "debug": false,
-          "singleRecordExecution": false,
-          "parameters": [],
-          "synchronous": false,
+          "versions": [],
           "triggerStep": "/api/3/workflow_steps/e73e8089-f1e0-4997-9875-2c88482dd961",
           "steps": [
             {
-              "uuid": "e73e8089-f1e0-4997-9875-2c88482dd961",
+              "@type": "WorkflowStep",
+              "name": "Create XLSX File as Attachment From JSON Data",
+              "description": null,
+              "arguments": {
+                "name": "File Content Extraction",
+                "config": "''",
+                "params": {
+                  "fileName": "test",
+                  "jsonData": "{\n  \"key\": \"value\"\n}",
+                  "xLSXFields": ""
+                },
+                "version": "1.4.0",
+                "connector": "file-content-extraction",
+                "operation": "create_xlsx_file_from_json_data",
+                "operationTitle": "Create XLSX File as Attachment From JSON Data",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "635143e7-b118-4146-912c-ba31ac12b063"
+            },
+            {
               "@type": "WorkflowStep",
               "name": "Start",
               "description": null,
-              "status": null,
               "arguments": {
                 "route": "d532f7f2-21bd-4fe4-aa13-2f6834979af0",
                 "title": "File Content Extraction: Create XLSX file as attachment from JSON Data",
@@ -387,48 +348,314 @@
                     "records": "{{vars.input.records[0]}}"
                   }
                 },
-                "singleRecordExecution": false,
+                "executeButtonText": "Execute",
                 "noRecordExecution": true,
-                "executeButtonText": "Execute"
+                "singleRecordExecution": false
               },
-              "left": "20",
-              "top": "20",
-              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a"
-            },
-            {
-              "uuid": "635143e7-b118-4146-912c-ba31ac12b063",
-              "@type": "WorkflowStep",
-              "name": "Create XLSX file as attachment from JSON Data",
-              "description": null,
               "status": null,
-              "arguments": {
-                "name": "File Content Extraction",
-                "config": "''",
-                "params": {
-                  "fileName": "",
-                  "jsonData": null,
-                  "xLSXFields": ""
-                },
-                "version": "1.4.0",
-                "connector": "file-content-extraction",
-                "operation": "create_xslx_file_from_json_data",
-                "operationTitle": "Create XSLX file as attachment from JSON Data"
-              },
-              "left": "188",
-              "top": "120",
-              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "e73e8089-f1e0-4997-9875-2c88482dd961"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "uuid": "9915f336-c0e9-42ac-9c69-eac20964c4de",
+              "name": "Start-> Create XLSX file as attachment from JSON Data",
+              "targetStep": "/api/3/workflow_steps/635143e7-b118-4146-912c-ba31ac12b063",
+              "sourceStep": "/api/3/workflow_steps/e73e8089-f1e0-4997-9875-2c88482dd961",
               "label": null,
               "isExecuted": false,
-              "name": "Start-> Create XLSX file as attachment from JSON Data",
-              "sourceStep": "/api/3/workflow_steps/e73e8089-f1e0-4997-9875-2c88482dd961",
-              "targetStep": "/api/3/workflow_steps/635143e7-b118-4146-912c-ba31ac12b063"
+              "group": null,
+              "uuid": "9915f336-c0e9-42ac-9c69-eac20964c4de"
             }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "7105dd5f-3e27-4e19-b86c-67758f2862fe",
+          "id": 696,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "file-content-extraction"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Extract Artifacts Extended",
+          "aliasName": null,
+          "tag": "#File Content Extraction",
+          "description": "Extracts artifacts from a file based on the file IRI/path that you have specified. This action uses a Python library to extract indicators from various file formats.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797405069,
+          "collection": "/api/3/workflow_collections/2ecf139d-2979-4658-a954-90f02bc9e93d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/6d91e86f-9eb7-41db-904f-aa08879fa289",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Extract Artifacts Extended",
+              "description": null,
+              "arguments": {
+                "name": "File Content Extraction",
+                "config": "''",
+                "params": {
+                  "file_iri": "{{vars.input.records[0].file['@id']}}"
+                },
+                "version": "1.4.0",
+                "connector": "file-content-extraction",
+                "operation": "extract_indicators_from_file",
+                "operationTitle": "Extract Artifacts Extended",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b3c4147e-bab8-4be2-b302-49f1edf6fc22"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "136c793a-1ffc-4633-b4ce-fcd4da214c15",
+                "title": "File Content Extraction: Extract Artifacts Extended",
+                "resources": [
+                  "attachments",
+                  "indicators"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  },
+                  "indicators": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": [
+                      {
+                        "type": "object",
+                        "field": "typeofindicator",
+                        "value": "/api/3/picklists/0162241b-f5bf-4917-a150-00e920be47bd",
+                        "_value": {
+                          "@id": "/api/3/picklists/0162241b-f5bf-4917-a150-00e920be47bd",
+                          "display": "File",
+                          "itemValue": "File"
+                        },
+                        "operator": "eq"
+                      }
+                    ]
+                  },
+                  "attachments": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": false,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": true
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "6d91e86f-9eb7-41db-904f-aa08879fa289"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Extract Artifacts Extended",
+              "targetStep": "/api/3/workflow_steps/b3c4147e-bab8-4be2-b302-49f1edf6fc22",
+              "sourceStep": "/api/3/workflow_steps/6d91e86f-9eb7-41db-904f-aa08879fa289",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8cee1205-8118-494b-9745-a67c0ff459f1"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "7ed8593f-0ed3-4b3d-99c4-bba4ac2c9af7",
+          "id": 695,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "file-content-extraction"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Extract Artifacts",
+          "aliasName": null,
+          "tag": null,
+          "description": "Extracts artifacts from a file based on the file IRI/path that you have specified. This action uses regular expressions to extract IOCs.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797405004,
+          "collection": "/api/3/workflow_collections/2ecf139d-2979-4658-a954-90f02bc9e93d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d51c938e-e62c-4d75-bf8d-f5588a85ec55",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Extract Artifacts",
+              "description": null,
+              "arguments": {
+                "name": "File Content Extraction",
+                "params": {
+                  "file_iri": "{{vars.input.records[0].file['@id']}}"
+                },
+                "version": "1.4.0",
+                "connector": "file-content-extraction",
+                "operation": "extract_indicators",
+                "operationTitle": "Extract Artifacts",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ab990e87-e605-42ef-97c8-9c72acf71f6f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "753e46dd-22d1-4149-aa90-30a3fd32590b",
+                "title": "File Content Extraction: Extract Artifacts",
+                "resources": [
+                  "attachments",
+                  "indicators"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  },
+                  "indicators": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": [
+                      {
+                        "type": "object",
+                        "field": "typeofindicator",
+                        "value": "/api/3/picklists/0162241b-f5bf-4917-a150-00e920be47bd",
+                        "_value": {
+                          "@id": "/api/3/picklists/0162241b-f5bf-4917-a150-00e920be47bd",
+                          "display": "File",
+                          "itemValue": "File"
+                        },
+                        "operator": "eq"
+                      }
+                    ]
+                  },
+                  "attachments": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": false,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": true
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d51c938e-e62c-4d75-bf8d-f5588a85ec55"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Extract Artifacts",
+              "targetStep": "/api/3/workflow_steps/ab990e87-e605-42ef-97c8-9c72acf71f6f",
+              "sourceStep": "/api/3/workflow_steps/d51c938e-e62c-4d75-bf8d-f5588a85ec55",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6fa996cf-6579-44e7-a56b-9850a5089495"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "fc8920f3-6729-400d-9064-8fc9f4d62c50",
+          "id": 697,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "file-content-extraction"
           ]
         }
       ]
